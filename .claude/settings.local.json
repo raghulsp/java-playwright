@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:\\\\Users\\\\rags\\\\Repos\\\\Java_Playwright\" && mvn clean install -DskipTests 2>&1)"
+    ]
+  }
+}

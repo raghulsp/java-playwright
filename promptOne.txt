@@ -1,0 +1,115 @@
+You are setting up a greenfield Playwright + Java test automation framework.
+
+TASK: Generate ONLY the project scaffold for now — no test files, no page objects,
+no business logic yet. Just the foundation.
+
+Create the following files with complete, working content:
+
+**1. pom.xml**
+- Project name: playwright-java-framework
+- Group ID: com.automation
+- Artifact ID: playwright-java-framework
+- Java version: 17
+- Dependencies:
+    - com.microsoft.playwright:playwright:1.44.0
+    - org.testng:testng:7.9.0
+    - org.slf4j:slf4j-simple:2.0.9
+    - com.fasterxml.jackson.core:jackson-databind:2.17.0 (for JSON handling)
+    - io.github.cdimascio:dotenv-java:3.0.0 (for .env support)
+- Maven plugins:
+    - maven-surefire-plugin (for TestNG execution)
+        - Configure suiteXmlFiles pointing to testng.xml
+    - maven-compiler-plugin (Java 17, UTF-8 encoding)
+- Include profiles for 'dev' and 'staging' environments
+- Add scripts equivalent via Maven goals:
+    "test" → mvn test
+    "test:ui" → mvn test -Dgroups=ui
+    "test:api" → mvn test -Dgroups=api
+    "report" → mvn surefire-report:report
+
+**2. testng.xml**
+- Suite name: playwright-java-suite
+- Two test blocks:
+    - UI Tests: includes classes matching **/ui/tests/**
+    - API Tests: includes classes matching **/api/tests/**
+- Listener: point to src/main/java/com/automation/config/GlobalSetupListener.java
+  (not created yet, just reference it)
+- Parallel mode: methods, thread-count: 2
+
+**3. src/main/resources/config/dev.properties**
+BASE_URL=https://the-internet.herokuapp.com
+API_BASE_URL=https://jsonplaceholder.typicode.com
+API_USERNAME=admin
+API_PASSWORD=password123
+AUTH_TOKEN=your-dev-token-here
+BROWSER=chromium
+HEADLESS=true
+
+**4. src/main/resources/config/staging.properties**
+BASE_URL=https://the-internet.herokuapp.com
+API_BASE_URL=https://jsonplaceholder.typicode.com
+API_USERNAME=admin
+API_PASSWORD=password123
+AUTH_TOKEN=your-staging-token-here
+BROWSER=chromium
+HEADLESS=true
+
+**5. src/main/resources/config/example.properties**
+Same keys as above but empty values — safe to commit to git
+
+**6. src/main/resources/log4j2.xml**
+- Configure console appender with pattern: 
+  [%d{HH:mm:ss}] [%level] %logger{36} - %msg%n
+- Root logger level: INFO
+- Separate logger for com.automation at DEBUG level
+
+**7. .gitignore**
+Ignore: target/, .idea/, *.iml, playwright-report/,
+test-output/, storageState.json,
+src/main/resources/config/dev.properties,
+src/main/resources/config/staging.properties
+
+**8. checkstyle.xml** (placed at project root)
+- Based on Google Java Style Guide
+- Rules: indentation 4 spaces, max line length 120,
+  Javadoc required on public methods,
+  no wildcard imports
+
+**9. .editorconfig**
+- root = true
+- For Java files:
+    indent_style = space
+    indent_size = 4
+    end_of_line = lf
+    charset = utf-8
+    trim_trailing_whitespace = true
+
+**10. Create empty placeholder Java files
+(just a class with a comment // Coming in next step) in:**
+- src/main/java/com/automation/api/clients/
+- src/test/java/com/automation/api/tests/
+- src/main/java/com/automation/ui/pages/
+- src/test/java/com/automation/ui/tests/
+- src/main/java/com/automation/utils/auth/
+- src/main/java/com/automation/utils/helpers/
+- src/main/java/com/automation/config/
+- src/test/resources/testdata/
+
+**11. src/main/java/com/automation/config/FrameworkConfig.java**
+Create a singleton config loader class that:
+- Reads ENV system property (default: 'dev')
+- Loads the matching .properties file from resources/config/
+- Exposes typed getters: getBaseUrl(), getApiBaseUrl(),
+  getApiUsername(), getApiPassword(), getAuthToken(),
+  getBrowser(), isHeadless()
+- Uses dotenv-java or java.util.Properties for loading
+- Add Javadoc on class and all public methods
+
+**After generating all files, run:**
+- mvn clean install -DskipTests
+- mvn dependency:resolve
+- Confirm zero compilation errors
+- Confirm testng.xml is valid and recognized by Surefire plugin
+
+Do NOT generate any test files, page objects, or implementation files yet.
+Confirm when scaffold is ready and list all created files with their full paths.

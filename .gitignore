@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# IDE files
+.idea/
+*.iml
+
+# Playwright report
+playwright-report/
+
+# TestNG output
+test-output/
+
+# Browser auth state
+storageState.json
+
+# Environment-specific config (contains secrets)
+src/main/resources/config/dev.properties
+src/main/resources/config/staging.properties
